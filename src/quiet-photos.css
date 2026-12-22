@@ -1,0 +1,322 @@
+/* All prints share one viewer. Only the image and the three controls take taps. */
+body[data-overlay=photo] .hud{visibility:hidden;opacity:0}
+body[data-overlay=photo] #veil{
+  grid-template:minmax(0,1fr)/minmax(0,1fr);
+  padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+  overflow:hidden;background:linear-gradient(#0e1119ea,#0a0b10a8 46%,#0c0c13e8);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+}
+#veil #dialog.photo{width:100%;height:100%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);overflow:visible;pointer-events:none}
+#dialog.photo #photoPage{
+  min-width:0;min-height:0;display:grid;justify-items:center;align-items:center;
+  grid-template-rows:var(--photo-top,54px) minmax(0,1fr) 74px 50px;
+  grid-template-columns:minmax(0,1fr);padding:0
+}
+#dialog.photo h2#photoPlace{
+  margin:0;max-width:calc(100% - 106px);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;
+  font:400 16px/1.5 'Songti SC','STSong',Georgia,serif;letter-spacing:.085em;color:#f3dcb5
+}
+#dialog.photo .close,.photo-pager .icon-button{
+  width:44px;height:44px;border:1px solid #f4e2b22b;color:#f4e6cb;background:#eab4670a;
+  transition:background-color .16s,border-color .16s;pointer-events:auto
+}
+#dialog.photo .close{top:5px;right:6px}
+#dialog.photo .icon-button:hover{background:#eab46726;border-color:#f4e2b255}
+#dialog.photo .icon-button:disabled{opacity:.28;cursor:default}
+#dialog.photo #photoView{
+  width:min(100%,1580px);height:100%;min-height:0;display:flex;justify-content:center;align-items:center;
+  touch-action:none;overflow:hidden;overflow:clip;pointer-events:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+#photoImg{
+  flex:none;object-fit:contain;cursor:zoom-in;outline:1px solid #f5dfbd82;outline-offset:0;
+  box-shadow:0 12px 48px #0006;-webkit-user-drag:none;transition-property:none
+}
+#photoView.magnified #photoImg{cursor:grab}
+#photoView.magnified #photoImg:active{cursor:grabbing}
+#dialog.photo #photoNote{
+  width:min(90%,510px);margin:0;font:400 15px/1.75 'Songti SC','STSong','Songti TC',serif;
+  letter-spacing:.06em;color:#f6ecdc;text-shadow:0 1px 5px #100911;max-height:64px;overflow-wrap:anywhere;
+  white-space:pre-line;overflow:auto;scrollbar-width:thin;pointer-events:auto;overscroll-behavior:contain;text-wrap:balance
+}
+#photoView:not(.magnified) + #photoNote{transform:translateY(calc(-1 * var(--caption-lift,0px)))}
+#photoPage:has(#photoView:not(.magnified)) #photoPlace{
+  transform:translateY(var(--caption-lift,0px));position:relative;z-index:1
+}
+.photo-pager{display:flex;align-items:center;justify-content:center;gap:9px;pointer-events:auto}
+#dialog.photo #photoNumber{
+  min-width:92px;color:#ebd8b4;white-space:nowrap;
+  font:400 15px/1.6 Georgia,'Songti SC',serif;font-variant-numeric:tabular-nums;letter-spacing:.09em
+}
+body[data-overlay=photo] #veil.hanging{background:#130f161a;backdrop-filter:none;-webkit-backdrop-filter:none}
+#veil.hanging #dialog.photo :is(#photoPlace,#photoNote,.photo-pager,.photo-pager button,.close){opacity:0;pointer-events:none}
+#veil.hanging #dialog.photo #photoView,#dialog.photo #photoView.flying{overflow:visible}
+@media(min-width:740px){
+  #dialog.photo #photoPage{grid-template-rows:var(--photo-top,58px) minmax(0,1fr) 76px 34px}
+  #dialog.photo #photoView{width:min(calc(100% - 148px),1580px)}
+  #dialog.photo .photo-pager .icon-button{position:absolute;top:calc(50% - 48px);width:50px;height:50px}
+  #dialog.photo #prev{left:max(12px,(100% - 1760px)/2)}
+  #dialog.photo #next{right:max(12px,(100% - 1760px)/2)}
+}
+@media(max-width:739px){
+  #dialog.photo h2#photoPlace{font-size:15px}
+  #dialog.photo #photoNote{font-size:14px;line-height:1.53;width:96%;max-height:65px;letter-spacing:.03em}
+  #dialog.photo .close{right:0}
+}
+@media(max-width:420px){
+  #dialog.photo h2#photoPlace{max-width:calc(100% - 94px);letter-spacing:.04em}
+}
+@media(max-height:630px){
+  #dialog.photo #photoPage{grid-template-rows:var(--photo-top,46px) minmax(0,1fr) 66px 46px}
+  #dialog.photo .close{top:1px}
+  #dialog.photo #photoNote{font-size:13px;line-height:1.5;max-height:60px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  #dialog.photo #photoPage{grid-template-rows:var(--photo-top,30px) minmax(0,1fr) 51px 20px}
+  #dialog.photo #photoView{width:calc(100% - 130px)}
+  #dialog.photo .photo-pager .icon-button{position:absolute;top:calc(50% - 42px);width:44px;height:44px}
+  #dialog.photo #prev{left:8px}
+  #dialog.photo #next{right:8px}
+  #dialog.photo #photoNote{width:min(87%,430px);font-size:12px;max-height:42px}
+  #dialog.photo h2#photoPlace,#dialog.photo #photoNumber{font-size:13px}
+}
+/* Keep both close buttons apart and the entire print clear of the hand camera. */
+#dialog #handPanel{flex-wrap:nowrap;pointer-events:auto}
+#dialog #handFeedback{min-width:0;max-width:13em}
+#dialog #stopCamera{flex:none}
+#dialog.photo #handPanel{position:absolute;inset:0 auto auto 0;max-width:min(407px,100% - 55px)}
+#dialog.photo:has(#handPanel:not([hidden])){--photo-top:58px}
+#dialog.photo:has(#handPanel:not([hidden]) #cameraView[aria-pressed=true]){--photo-top:92px}
+#dialog.photo:has(#handPanel:not([hidden])) h2#photoPlace{max-width:calc(100% - 850px)}
+body:is([data-hand=on],[data-hand=starting])[data-overlay]:not([data-overlay=photo],[data-overlay=story],[data-overlay=ticket]) #veil{
+  --camera-gap:60px;padding-top:calc(max(12px,env(safe-area-inset-top)) + var(--camera-gap))
+}
+body:is([data-hand=on],[data-hand=starting])[data-overlay] #veil:has(#cameraView[aria-pressed=true]){--camera-gap:94px}
+#veil:has(#handPanel:not([hidden])) .letter-sheet{
+  max-height:calc(100svh - max(14px,env(safe-area-inset-top)) - max(14px,env(safe-area-inset-bottom)) - var(--camera-gap,0px))
+}
+@media(max-width:1100px){
+  #dialog.photo:has(#handPanel:not([hidden])) h2#photoPlace{justify-self:end;margin-right:60px;max-width:calc(100% - 485px)}
+}
+@media(max-width:739px){
+  #dialog.photo:has(#handPanel:not([hidden])) h2#photoPlace{opacity:0}
+  #dialog.photo #cameraView[aria-pressed=true] #handMap{width:88px;height:57px}
+  #dialog.photo:has(#handPanel:not([hidden]) #cameraView[aria-pressed=true]){--photo-top:72px}
+}
+@media(max-width:389px){
+  #dialog.photo:has(#handPanel:not([hidden])){--photo-top:72px}
+  #dialog.photo #cameraView[aria-pressed=true] + #handFeedback{position:absolute;clip-path:inset(50%)}
+}
+
+/* Keep the search field and album corners still as the result count changes.
+   Only the prints scroll, even with the phone turned on its side. */
+#veil #dialog.list{
+  width:min(100%,660px);height:min(100%,calc(57svh + 193px));
+  background:linear-gradient(98deg,#311e1c,#362423 9%,#271e1e 84%,#302321);
+  border-color:#c7a2767a;box-shadow:inset 0 0 0 4px #160c0b45,0 22px 60px #0e05096e
+}
+#dialog.list #listPage{display:flex;flex-direction:column;height:100%;padding:24px 26px 12px}
+#dialog.list .gallery-heading{margin:0 36px 13px 0}
+#dialog.list .gallery-tools :is(input,select){background:#190f114f;border-color:#c7a27661}
+#dialog.list #gallery{
+  flex:1;min-height:0;max-height:none;gap:16px 12px;overscroll-behavior:contain;
+  padding:5px;scroll-padding:5px;grid-template-columns:repeat(3,minmax(0,1fr))
+}
+#dialog.list #gallery button{
+  display:block;padding:0;min-width:0;border:none;border-radius:0;
+  align-self:start;font:13px/1.45 'Songti SC','STSong',serif;color:#f7e8ce
+}
+#gallery button img{
+  display:block;padding:4px;background:#f6ead3;box-shadow:0 4px 9px #10090985;
+  margin-bottom:7px;border-radius:1px
+}
+#gallery button span{display:block;overflow-wrap:anywhere;text-wrap:balance}
+#gallery button span[data-number]::before{
+  content:attr(data-number);color:#dbaf7d;font:italic 12px Georgia,serif;margin-right:5px
+}
+#dialog.list #gallery:has(>button:only-child){grid-template-columns:1fr;align-content:center}
+#dialog.list #gallery button:only-child{width:100%}
+#gallery button:only-child img{
+  object-fit:contain;aspect-ratio:auto;width:auto;height:auto;max-width:96%;max-height:min(39svh,324px);margin:0 auto 12px
+}
+#dialog.list #editList{align-self:flex-start}
+@media(max-width:540px){
+  #dialog.list #listPage{padding:20px 13px 10px}
+  #dialog.list .gallery-tools :is(input,select){font-size:16px;padding:8px}
+  #dialog.list .gallery-tools input::placeholder{font-size:13px}
+  #dialog.list #gallery{gap:13px 9px}
+  #dialog.list #gallery button{font-size:12px}
+  #gallery button img{padding:3px;margin-bottom:5px}
+  #gallery button span[data-number]::before{font-size:11px}
+}
+@media(max-width:370px){
+  #dialog.list #gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #dialog.list .gallery-heading{gap:8px}
+  #dialog.list .gallery-tools{grid-template-columns:98px minmax(0,1fr)}
+  #dialog.list .gallery-tools :is(input,select){padding-inline:5px}
+  #dialog.list .gallery-tools input::placeholder{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  #dialog.list #listPage{padding:12px 18px 8px}
+  #dialog.list .gallery-heading{margin-bottom:6px}
+  #dialog.list #gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #dialog.list #galleryCount{margin:3px 0}
+  #gallery button:only-child img{max-height:min(35svh,100svh - 214px)}
+}
+
+/* The snow print floats next to its globe. The fixed slot keeps the shake
+   control under the same finger for both landscape and portrait originals. */
+body[data-overlay=story] #veil:has([data-memory=snow]){
+  background:linear-gradient(90deg,transparent 34%,#080d191c 52%,#0d1019cf 88%);
+}
+#veil #dialog.story:has([data-memory=snow]){
+  background:none;border:none;box-shadow:none;overflow:visible;
+  width:min(40vw,490px);max-height:100%
+}
+#dialog.story:has([data-memory=snow]) button{pointer-events:auto}
+#dialog.story:has([data-memory=snow]) .close{
+  width:44px;height:44px;top:0;right:0;background:#10172160;color:#ffefcf;border-color:#fbf5d638
+}
+#dialog.story #storyPage[data-memory=snow]{
+  --snow: min(44svh,444px);background:none;padding:7px 8px 16px;text-shadow:0 2px 10px #100907;
+}
+#storyPage[data-memory=snow] #storyLead{
+  margin:0 0 9px;letter-spacing:.18em;white-space:pre;font:15px Georgia,serif;color:#f9dfb6
+}
+#storyPage[data-memory=snow] #storyStage{grid-template-rows:calc(var(--snow) + 58px) 50px;gap:18px;align-items:center}
+#storyPage[data-memory=snow] .glass-ball{
+  display:block;width:max-content;max-width:94%;padding:8px 8px 10px;
+  background:linear-gradient(155deg,#fbf9ee,#f3e8d2);transform:rotate(-3deg);
+  box-shadow:0 21px 36px #0007,0 3px 8px #120b0870,inset 1px 1px 0 #ffffff65;
+  transition:transform .22s;touch-action:pan-y
+}
+#storyPage[data-memory=snow] .glass-ball img{max-height:var(--snow);width:auto;height:auto;object-fit:contain}
+#storyPage[data-memory=snow] .snow-caption{font-size:15px;padding-top:8px}
+#storyPage[data-memory=snow] .story-action{
+  position:relative;min-height:46px;padding:8px 25px;white-space:nowrap;border-color:#eace8e8a;background:#2b201ab0;
+  box-shadow:0 5px 19px #140c0740;letter-spacing:.08em;transition:background-color .16s
+}
+#storyPage[data-memory=snow] .story-action::after{content:'';inset:-9px 0;position:absolute}
+@media(hover:hover){
+  #storyPage[data-memory=snow] .glass-ball:hover{transform:translateY(-3px) rotate(-1deg)}
+  #storyPage[data-memory=snow] .story-action:hover{background:#513423da}
+}
+@media(max-width:919px) and (orientation:portrait), (max-width:919px) and (min-height:511px){
+  body[data-overlay=story] #veil:has([data-memory=snow]){
+    background:linear-gradient(transparent 47%,#0b0e171c 57%,#0a0e19eb 98%)
+  }
+  #veil #dialog.story:has([data-memory=snow]){width:min(100%,595px);max-height:55svh}
+  #dialog.story #storyPage[data-memory=snow]{
+    --snow:min(24svh,228px);grid-template:minmax(0,1fr) auto minmax(0,1fr)/53% minmax(0,1fr);
+    height:calc(var(--snow) + 54px);padding:0;gap:0
+  }
+  #storyPage[data-memory=snow] .glass-ball{grid-area:1 / 1 / 4 / 2;justify-self:center;padding:5px 5px 7px}
+  #storyPage[data-memory=snow] .snow-caption{font-size:12px;padding:5px 0 0}
+  #storyPage[data-memory=snow] #storyTitle{
+    grid-area:1 / 2;margin:0;align-self:end;font-size:clamp(14px,4.3vw,21px);letter-spacing:.055em
+  }
+  #storyPage[data-memory=snow] #storyLead{grid-area:2 / 2;margin:9px 0 16px;font-size:13px}
+  #storyPage[data-memory=snow] .story-action{grid-area:3 / 2;align-self:start;width:auto;padding:7px clamp(9px,4vw,20px);font-size:13px}
+  #dialog.story:has([data-memory=snow]) .close{top:-4px;right:0}
+}
+@media(orientation:landscape) and (max-height:550px){
+  #dialog.story #storyPage[data-memory=snow]{--snow:39svh;padding:3px}
+  #storyPage[data-memory=snow] #storyStage{gap:6px;grid-template-rows:calc(var(--snow) + 46px) 44px}
+  #storyPage[data-memory=snow] #storyLead{font-size:13px;margin:0}
+  #storyPage[data-memory=snow] .glass-ball{padding:4px 4px 6px}
+  #storyPage[data-memory=snow] .snow-caption{font-size:12px;padding-top:4px}
+  #storyPage[data-memory=snow] .story-action{min-height:44px;padding:5px 14px;font-size:13px}
+  #storyPage[data-memory=snow] .story-action::after{inset:-3px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  #storyPage[data-memory=snow] .glass-ball{transition:none}
+}
+
+/* Leave the window, the green felt and the two cocktails in view. A single
+   vignette behind the prints lets their own shadows carry the depth. */
+body[data-overlay=ticket] #veil,
+body[data-overlay=story] #veil:has([data-memory=mahjong],[data-memory=bar]){
+  background:linear-gradient(90deg,transparent 30%,#100b0b2e 49%,#130f15de 91%)
+}
+#veil #dialog:is(.ticket,.story:has([data-memory=mahjong],[data-memory=bar])){
+  background:none;border:none;box-shadow:none;overflow:visible
+}
+#dialog.ticket #ticketPage,#dialog.story #storyPage:is([data-memory=mahjong],[data-memory=bar]){
+  background:none;box-shadow:none;text-shadow:0 1px 9px #120b08,0 0 28px #110c0a;
+  padding:8px 10px 15px
+}
+#dialog.ticket button,#dialog.story:has([data-memory=mahjong],[data-memory=bar]) button{pointer-events:auto}
+#dialog.ticket .close,#dialog.story:has([data-memory=mahjong],[data-memory=bar]) .close{
+  width:44px;height:44px;top:0;right:0;background:#19141e66;border-color:#fbf5d638
+}
+#ticketPage p,#storyPage:is([data-memory=mahjong],[data-memory=bar]) #storyLead{
+  font-family:'Songti SC','STSong',serif;letter-spacing:.055em;color:#f7e5cd
+}
+#ticketPage .cup-pair{padding:9px 0 10px;gap:9px}
+#ticketPage .cup-pair button,.felt-prints button,.bar-preview{
+  background:linear-gradient(140deg,#fffaf1,#f4e8d2);box-shadow:0 15px 26px #0b05088c,0 1px 4px #0b06066b
+}
+.bar-preview{
+  border:none;transform:rotate(-1.4deg);padding:6px 6px 12px;
+  box-shadow:0 16px 32px #13090a8c,0 2px 4px #10090c91,inset 0 1px #fffdf7
+}
+.bar-preview img{display:block}
+.bar-strip{
+  position:relative;gap:5px;width:min(100%,calc(var(--count) * 57px));padding:10px 7px;
+  background:linear-gradient(112deg,#170f0f 16%,#472820 42%,#2e1c18 53%,#160e0e 87%);
+  box-shadow:0 7px 15px #1407018a,inset 0 1px #ffd59b40,inset 0 -1px #ffd59b33;touch-action:pan-y
+}
+.bar-strip::after,.bar-strip::before{
+  content:'';position:absolute;left:5px;right:5px;height:4px;
+  background:repeating-linear-gradient(to right,#d2b0849e 0 5px,transparent 5px 11px)
+}
+.bar-strip::before{top:3px}
+.bar-strip::after{bottom:3px}
+.bar-strip button{position:relative;border:0;padding:0;opacity:.68}
+.bar-strip button::after{content:'';position:absolute;inset:-3px -2px}
+.bar-strip img{height:clamp(45px,7.2svh,55px)}
+.bar-strip button[aria-pressed=true]{box-shadow:0 0 0 2px #fce0a2,0 0 13px #ffbf6257}
+#storyPage[data-memory=bar] .story-action{
+  font:15px 'Songti SC','STSong',serif;letter-spacing:.1em;
+  min-width:135px;min-height:45px;padding:8px 23px;box-shadow:0 6px 18px #1e0a064a
+}
+#storyPage:is([data-memory=bar],[data-memory=supper],[data-memory=snow]){touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#storyPage:is([data-memory=bar],[data-memory=supper],[data-memory=snow]) #storyStage button{touch-action:pan-y}
+@media(max-width:919px) and (orientation:portrait), (max-width:919px) and (min-height:511px){
+  body:is([data-overlay=story],[data-overlay=ticket]) #veil{grid-template-columns:minmax(0,1fr)}
+  #veil #dialog:is(.story,.ticket){max-width:100%}
+  body[data-overlay=ticket] #veil,
+  body[data-overlay=story] #veil:has([data-memory=mahjong],[data-memory=bar]){
+    background:linear-gradient(transparent 26%,#130b1036 39%,#100910cb 55%,#130d12de 98%)
+  }
+  #dialog.story #storyPage:is([data-memory=mahjong],[data-memory=bar]),#dialog.ticket #ticketPage{padding:7px 4px 4px}
+  #ticketPage .cup-pair{padding-bottom:8px}
+  #storyPage[data-memory=bar] #storyStage{gap:8px}
+  .bar-preview{padding:4px 4px 7px}
+  .bar-preview img{height:min(24svh,244px)}
+  .bar-strip{gap:4px;padding:9px 6px}
+  .bar-strip img{height:clamp(36px,5svh,47px)}
+}
+@media(max-width:360px),(max-height:650px) and (orientation:portrait){
+  #ticketPage .cup-pair{padding:4px 0 7px}
+  .bar-preview img{height:18svh}
+  #storyPage[data-memory=bar] #storyStage{gap:4px}
+  #dialog.story #storyPage[data-memory=bar] #storyLead{font-size:12px;margin:4px auto 6px}
+}
+@media(orientation:landscape) and (max-height:510px){
+  #dialog.story #storyPage:is([data-memory=mahjong],[data-memory=bar]),#dialog.ticket #ticketPage{padding:6px 0}
+  #dialog.story #storyPage[data-memory=bar] #storyLead{font-size:12px;margin:2px 0 5px}
+  #storyPage[data-memory=bar] #storyStage{gap:4px}
+  .bar-preview{padding:4px}
+  .bar-preview img{height:min(38svh,calc(100svh - 188px))}
+  .bar-strip{gap:4px;padding:9px 4px;margin:2px auto}
+  .bar-strip img{height:32px}
+  #storyPage[data-memory=bar] .story-action{min-height:40px;font-size:13px;padding:5px 14px}
+  #ticketPage .cup-pair{padding-bottom:5px}
+  #dialog.ticket #ticketPage h2{margin-bottom:14px}
+  #dialog.ticket #ticketPage p{text-wrap:balance}
+}
+@media(orientation:landscape) and (min-height:511px) and (max-height:670px) and (max-width:919px){
+  .bar-preview img{height:18svh}
+  #storyPage[data-memory=bar] #storyStage{gap:4px}
+  #dialog.story #storyPage[data-memory=bar] #storyLead{font-size:12px;margin:4px auto 6px}
+}

@@ -1,0 +1,158 @@
+/* The cloth-bound winter menu. The index numbers follow the order of the meal pictures. */
+#dialog.story,#dialog.ticket{scrollbar-width:thin}
+#dialog.story:has([data-memory=supper]){
+  border:1px solid #ad7452;border-radius:6px 12px 12px 6px;
+  background:repeating-linear-gradient(44deg,#ed9f610d 0 1px,transparent 1px 3px),
+             repeating-linear-gradient(-44deg,#2806072b 0 1px,transparent 1px 3px),
+             linear-gradient(90deg,#410f12,#8b3027 1.5%,#490c0d 3%,#812019 6%,#651b1a 96%,#390909);
+  box-shadow:inset 0 1px 1px #ffce8e52,0 2px #591a14,0 3px #28100f,0 16px 36px #18080585;
+  padding:9px 10px 10px 16px;
+}
+#storyPage[data-memory=supper]{
+  position:relative;isolation:isolate;color:#552c1c;
+  background:repeating-linear-gradient(115deg,#f5dfa800 0 3px,#fff7e91f 3px 4px),
+             radial-gradient(ellipse at 50% 0%,#fff9e883,transparent 75%),
+             linear-gradient(90deg,#b08c61,#efdfbf 4%,#fff6dd 12%,#f9ebcd 93%,#ead3a8);
+  padding:29px 22px 16px;border-radius:1px 5px 5px 1px;
+  box-shadow:1px 1px #bb9a6b,2px 2px #f3e3c3,3px 3px #a68559,4px 4px #f0c998;
+}
+#storyPage[data-memory=supper]::before{
+  content:'';position:absolute;inset:8px;pointer-events:none;border:1px solid #af7f49a8;outline:1px solid #bd8b524d;outline-offset:-4px;
+}
+#dialog.story:has([data-memory=supper]) .close{background:#802623;color:#f7dfae;border-color:#f4d899;top:15px;right:15px;width:31px;height:31px}
+#dialog.story:has([data-memory=supper]) .close:focus-visible{outline-color:#a7643a}
+#dialog.story #storyPage[data-memory=supper] h2{color:#752518;margin:0 16px 3px;font-weight:600;letter-spacing:.12em;text-shadow:0 1px #fff9e5}
+#storyPage[data-memory=supper] #storyLead{color:#825632;letter-spacing:.22em;font:13px/1.75 'Songti SC','STSong',serif;margin:0 0 12px}
+#storyPage[data-memory=supper] #storyLead::before,#storyPage[data-memory=supper] #storyLead::after{
+  content:'';display:inline-block;width:36px;height:11px;vertical-align:middle;margin:0 10px;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 11'%3E%3Cpath fill='none' stroke='%23966833' stroke-linecap='round' stroke-width='.9' d='M1 5.5H33M9 2L15 5.5L9 9M14 1L21 5.5L14 10M20 1L26 5.5L20 10'/%3E%3Ccircle cx='33' cy='5.5' r='1.8' fill='%23933824'/%3E%3C/svg%3E")
+}
+#storyPage[data-memory=supper] #storyLead::after{transform:scaleX(-1)}
+#storyPage[data-memory=supper] #storyStage{gap:12px}
+/* Keep both page turns fixed, including the last page with two tall pictures. */
+.supper-spread{
+  --dish:clamp(93px,18svh,171px);--gutter:12px;--label-gap:5px;
+  width:100%;display:grid;align-content:center;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--gutter) 14px;font-size:14px;
+  min-height:calc(2 * (var(--dish) + var(--label-gap) + 1.4em) + var(--gutter))
+}
+.supper-spread button{padding:0;min-width:0;font:600 1em/1.4 "Songti SC","STSong",serif;color:#5f2718}
+.supper-spread img{
+  display:block;width:100%;height:var(--dish);object-fit:cover;object-position:center;
+  padding:3px;background:#fff9e8;border:1px solid #a8855194;box-shadow:1px 3px 4px #5f3f2020;
+  transition:transform .21s;
+}
+/* The portrait on a three-dish page can use the full left-hand column.
+   Mixed pairs get asymmetric frames, leaving more of each dish visible. */
+.supper-spread[data-count="3"] button:first-child.portrait{grid-row:span 2}
+.supper-spread[data-count="3"] button:first-child.portrait img{
+  height:calc(2 * var(--dish) + var(--gutter) + var(--label-gap) + 1.4em)
+}
+.supper-spread[data-count="3"]:not(:has(button:first-child.portrait)) button:last-child,.supper-spread[data-count="1"] button{grid-column:1/-1}
+.supper-spread[data-count="2"] img,.supper-spread[data-count="1"] img{height:calc(1.8 * var(--dish))}
+.supper-spread[data-count="2"] button:not(.portrait) img{height:auto;max-height:calc(1.45 * var(--dish))}
+.supper-spread[data-count="2"] button:first-child{transform:translateY(-7%) rotate(-2deg)}
+.supper-spread[data-count="2"] button:last-child{transform:translateY(4%) rotate(1.8deg)}
+@media(min-height:650px) and (min-width:358px){
+  .supper-spread[data-count="4"]{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:6px}
+  .supper-spread[data-count="4"] button{grid-column:span 6;padding-inline:2px}
+  .supper-spread[data-count="4"] button.portrait:nth-child(odd):has(+ button:not(.portrait)){grid-column:span 5}
+  .supper-spread[data-count="4"] button.portrait:nth-child(odd)+button:not(.portrait){grid-column:span 7}
+}
+.supper-spread button>span{display:flex;gap:7px;align-items:center;justify-content:center;margin-top:var(--label-gap)}
+.supper-spread i{font:italic 13px/1.3 Georgia,serif;color:#945d34}
+.supper-spread button:hover img,.supper-spread button:focus-visible img{transform:translateY(-3px)}
+.supper-turns{display:flex;justify-content:space-between;align-items:center;width:100%;border-block:1px solid #b57f475c}
+.supper-turns span{font:italic 15px/1.3 Georgia,serif;color:#99603d;white-space:pre}
+.supper-turns button{min-width:28%;font-size:14px;font-weight:600;color:#7e2318;letter-spacing:.04em;padding:10px 4px}
+.supper-turns button:disabled{opacity:.48;cursor:default}
+.supper-turns button{position:relative}
+.supper-turns button::after{position:absolute;content:'';inset:-5px 0 -8px}
+#dialog.story:has([data-memory=supper]) .close::after{position:absolute;content:'';inset:-9px}
+#storyPage[data-memory=supper] button:is(:hover,:focus-visible){color:#98241b!important;outline-color:#972215}
+#storyPage[data-memory=supper] button:disabled:hover{color:#653b25!important}
+#storyPage[data-memory=bar]{background:radial-gradient(ellipse at 50% 30%,#893e2a,#421c1d 73%,#2e121b)}
+#storyPage[data-memory=bar] #storyLead{margin-bottom:12px}
+#storyPage[data-memory=bar] #storyStage{gap:12px}
+.bar-preview{padding:0;border:1px solid #ffdfa186;box-shadow:0 6px 24px #10080b6e;line-height:0}
+.bar-preview img{height:min(36svh,316px);max-width:100%;object-fit:contain}
+.bar-strip{
+  display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:6px;
+  width:min(100%,calc(var(--count) * 52px));margin:4px 0
+}
+.bar-strip button{padding:1px;border:1px solid #c9a0663b;opacity:.72;transition:opacity .2s}
+.bar-strip button[aria-pressed=true],.bar-strip button:hover{border-color:#ffde9f;opacity:1}
+.bar-strip img{display:block;width:100%;height:clamp(38px,8svh,60px);object-fit:cover}
+#storyPage[data-memory=bar] .story-action{background:#ffd993;color:#54241b;border-color:#ffecca;min-width:120px}
+#storyPage[data-memory=bar] .story-action:hover,#storyPage[data-memory=bar] .story-action:focus-visible{background:#fff2cf;color:#7d2b1a!important}
+.felt-prints{display:grid;justify-items:center;gap:10px;width:100%;padding:4px 0}
+.felt-prints button{width:min(85%,38svh);padding:7px 7px 15px;box-shadow:0 6px 12px #10070159;background:#fff6e5;transform:rotate(-2deg);transition:transform .22s}
+.felt-prints button+button{transform:rotate(2.6deg);width:min(74%,33svh)}
+.felt-prints img{display:block;width:100%;height:auto}
+.felt-prints button:hover,.felt-prints button:focus-visible{transform:rotate(0) scale(1.025)}
+#storyPage[data-memory=snow] .glass-ball img{aspect-ratio:auto;max-height:32svh;object-fit:contain;width:auto;max-width:100%;margin:auto}
+#storyPage[data-memory=snow] .glass-ball{width:auto;max-width:90%}
+#storyPage[data-memory=snow] .glass-ball:is(:hover,:focus-visible){color:#7a3d1d!important}
+#ticketPage .cup-pair button{min-width:0}
+#ticketPage .cup-pair img{aspect-ratio:9/16;max-height:39svh;object-fit:contain}
+@media (max-width:919px) and (orientation:portrait),(max-width:919px) and (min-height:511px){
+  #dialog.story:has([data-memory=supper]){padding:6px 8px 8px 10px}
+  #dialog.story:has([data-memory=supper]) .close{width:26px;height:26px;right:10px;top:9px}
+  #storyPage[data-memory=supper]{padding:13px 14px 6px}
+  #storyPage[data-memory=supper]::before{inset:5px;outline-offset:-3px}
+  #dialog.story #storyPage[data-memory=supper] h2{font-size:17px;letter-spacing:.09em;margin-bottom:0}
+  #storyPage[data-memory=supper] #storyLead{font-size:11px;line-height:1.3;margin-bottom:7px}
+  #storyPage[data-memory=supper] #storyStage,#storyPage[data-memory=bar] #storyStage{gap:7px}
+  .supper-spread{--dish:clamp(64px,27svh - 94px,125px);--gutter:6px;--label-gap:2px;column-gap:10px;font-size:12px}
+  .supper-spread img{padding:2px}
+  .supper-spread i{font-size:11px}
+  .supper-spread button>span{gap:4px}
+  .supper-turns button{font-size:12px;padding:6px 2px;margin-top:0}
+  .supper-turns span{font-size:13px}
+  #storyPage[data-memory=bar] #storyLead{margin-bottom:6px}
+  .bar-preview img{height:min(26svh,213px)}
+  .bar-strip{width:min(100%,324px);gap:4px;margin:0}
+  .bar-strip img{height:min(6svh,40px)}
+  .felt-prints{display:flex;justify-content:center;align-items:center;width:100%;gap:4px}
+  .felt-prints button,.felt-prints button+button{width:49%;padding:4px 4px 9px}
+  #storyPage[data-memory=snow] .glass-ball img{max-height:23svh}
+  #ticketPage .cup-pair button{width:min(38vw,17vh)}
+  #ticketPage .cup-pair img{max-height:29svh}
+}
+@media (max-height:510px) and (orientation:landscape){
+  #dialog.story:has([data-memory=supper]){padding:4px 6px 6px 10px}
+  #storyPage[data-memory=supper]{padding:10px 13px 6px}
+  #dialog.story #storyPage[data-memory=supper] h2{font-size:15px;margin-bottom:5px}
+  #storyPage[data-memory=supper] #storyLead{display:none}
+  #storyPage[data-memory=supper] #storyStage,#storyPage[data-memory=bar] #storyStage{gap:5px}
+  .supper-spread{--dish:min(26svh,106px);--gutter:5px;--label-gap:1px;column-gap:8px;font-size:11px}
+  .supper-spread img{padding:1px}
+  .supper-turns button{font-size:12px;padding:5px}
+  .bar-strip img{height:32px}
+  .bar-preview img{height:38svh}
+  .felt-prints button,.felt-prints button+button{padding:4px}
+}
+@media(max-height:730px) and (orientation:portrait){
+  #storyPage[data-memory=supper] #storyLead{display:none}
+  #dialog.story #storyPage[data-memory=supper] h2{margin-bottom:4px}
+  .bar-preview img{height:22svh}
+}
+@media(prefers-reduced-motion:reduce){
+  .supper-spread img,.bar-strip button,.felt-prints button{transition:none}
+}
+@media(max-height:690px) and (orientation:portrait){
+  #ticketPage .cup-pair button{width:min(36vw,max(94px,15vh))}
+  #ticketPage .cup-pair img{max-height:24svh}
+  #storyPage[data-memory=bar] .bar-preview img{height:18svh}
+}
+@media(max-height:390px) and (orientation:landscape){
+  .supper-spread{--dish:21svh}
+  .supper-spread i{display:none}
+  .supper-spread button>span{font-size:11px;line-height:1.2}
+  #dialog.story:has([data-memory=supper]) .close{width:24px;height:24px;top:6px;right:8px}
+}
+@media(max-height:600px) and (orientation:portrait){
+  #ticketPage p{margin-block:2px}
+  #ticketPage .cup-pair{padding-block:0}
+  #ticketPage .cup-pair img{max-height:22svh}
+}

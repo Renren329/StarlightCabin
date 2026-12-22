@@ -1,0 +1,131 @@
+/* Match the gold and ink of the cabin invitation. */
+#gatePhotos small{margin-left:auto;font-size:13px;color:#f3d49e}
+#gatePhotos svg:last-child{width:18px;height:18px;margin-right:10px}
+#enterCabin:is(:hover,:focus-visible){color:#302014!important}
+.album-disclosure{font-size:12px;line-height:1.65;color:#e4c798;margin:0 0 14px}
+#photoPicker{
+  width:min(510px,92vw);max-width:none;max-height:90vh;max-height:90dvh;
+  padding:clamp(20px,4vw,32px);margin:auto;overflow:auto;overscroll-behavior:contain;
+  color:#ffefd3;background:linear-gradient(140deg,#202f43,#101b2c 79%);
+  border:1px solid #e4c69857;border-radius:20px;box-shadow:0 18px 78px #02091599;
+  font:14px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+#photoPicker::backdrop{background:#030b1a99}
+#photoPicker h2{font:500 25px/1.5 "Songti SC",STSong,serif;letter-spacing:.07em;margin:0 38px 7px 0}
+#pickerClose{
+  position:absolute;right:14px;top:14px;display:grid;place-items:center;
+  width:40px;height:40px;color:#ffedce;border-radius:50%;
+}
+#pickerClose:hover{background:#fff1d914}
+.picker-intro{font-size:14px;color:#d0dbe7;margin:0 0 3px}
+.picker-intro strong{color:#f6d19a;font-weight:550}
+#pickerNote{color:#b9c8db;font-size:13px;letter-spacing:.025em;margin:0 0 22px;line-height:1.8}
+#pickerDrop{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:clamp(128px,27vh,194px);width:100%;padding:18px 4px;
+  border:1px dashed #efcb8eb0;border-radius:13px;background:#fcf4e008;
+}
+#pickerDrop:hover{background:#fcf4e011;border-color:#f6d19a}
+#pickerDrop svg{width:55px;height:42px;color:#efcb8e;margin-bottom:13px}
+#pickerDrop strong{font-size:16px;letter-spacing:.1em;font-weight:500;color:#ffdfac}
+#pickerDrop span{font-size:12px;color:#c4cfde;margin:4px 0}
+#editSpotNote,.spot-help{font-size:12px;line-height:1.6;margin:6px 0 0;color:#bfcfe2}
+#editSpotNote{color:#e5cba8}
+#photoPicker.has-photos{width:min(866px,94vw);padding:clamp(16px,3vw,30px)}
+#photoPicker.has-photos #pickerNote{margin-bottom:16px}
+#pickerSelection{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,36%);border-top:1px solid #ffe3b82e;gap:24px}
+.picker-tools,#spotPrompt{display:flex;align-items:center;height:46px;font-size:13px;color:#f6d19a}
+.picker-tools button{font-size:13px;min-height:36px;padding:0 7px}
+.picker-tools button:last-child{padding-right:0;color:#ccd6e4}
+#pickerCount{margin-right:auto;color:#ffe9cd}
+#pickerGrid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;
+  max-height:min(41vh,368px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;
+}
+#pickerGrid div{position:relative;isolation:isolate}
+#pickerGrid label{display:block;position:relative;border-radius:9px;background:#0c1625;cursor:pointer;overflow:hidden;color:#c1d2e4}
+#pickerGrid img{display:block;width:100%;aspect-ratio:1.2;object-fit:contain;pointer-events:none}
+#pickerGrid span{display:block;text-align:center;font-size:12px;line-height:26px;background:#e5f1ff0a}
+#pickerGrid .placed span{color:#f9d79d;background:#ce93371f}
+#pickerGrid input,#pickerGrid button{
+  position:absolute;top:4px;display:grid;place-items:center;padding:0;margin:0;color:#fff;
+  width:24px;height:24px;background:#0a111ecc;border:1px solid #fff7d88a;border-radius:50%;cursor:pointer;
+}
+#pickerGrid input{left:4px;appearance:none;-webkit-appearance:none}
+#pickerGrid label:hover,#pickerGrid label:focus-within{box-shadow:inset 0 0 0 1px #ffe2b2}
+#pickerGrid label:has(:checked){box-shadow:inset 0 0 0 2px #f8d08a;background:#332b25}
+#pickerGrid label:has(:checked) span,#pickerGrid input:checked{color:#241c11;background:#f8d08a}
+#pickerGrid input:checked:before{content:"";width:10px;height:5px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+#pickerGrid button{right:4px}
+#pickerGrid button svg{width:16px;height:16px}
+#pickerSpots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#pickerSpots button{
+  display:flex;align-items:center;justify-content:space-between;padding:0 11px;min-height:42px;
+  font-size:14px;white-space:nowrap;border:1px solid #c7ced633;border-radius:8px;color:#ffe9cd;background:#faf4df06;
+}
+#pickerSpots button:nth-child(-n+2){justify-content:center;color:#f4d29c;background:#f1bb5d0e}
+#pickerSpots small{font-size:12px;color:#afc0d5;font-variant-numeric:tabular-nums}
+#pickerSpots button.occupied small{color:#ffd899}
+#pickerSpots button.limited{opacity:.6}
+#pickerSpots button:is(:hover,:focus-visible){border-color:#f3d49e;background:#f3d49e16}
+.spot-help{margin-top:12px}
+#pickerStatus{font-size:13px;line-height:1.6;margin:13px 0 0;color:#f9d79d}
+#pickerStatus:empty,.spot-section:has(#pickerStatus:not(:empty)) .spot-help{display:none}
+.spot-section #pickerStatus{font-size:12px;margin-top:12px}
+@media(min-width:701px) and (min-height:611px){
+  .spot-section{min-height:338px}
+  #photoPicker.has-photos{max-height:95dvh}
+}
+.picker-actions{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;margin-top:22px}
+.picker-actions button{
+  min-height:46px;border-radius:30px;border:1px solid #f1d8a676;
+  font-size:14px;color:#ffe7c4;letter-spacing:.03em;white-space:nowrap;
+}
+#pickerUse{color:#342111!important;background:linear-gradient(110deg,#ffedc3,#f5cc90);font-weight:550}
+#pickerUse:hover{filter:brightness(1.07)}
+@media(max-width:700px),(max-height:610px){
+  #photoPicker.has-photos{padding:14px 16px;max-height:96dvh}
+  #photoPicker.has-photos h2{font-size:21px;line-height:1.3}
+  #photoPicker.has-photos :is(#pickerNote,.picker-intro){margin-bottom:5px;font-size:12px;line-height:1.5}
+  #pickerSelection{gap:14px;grid-template-columns:minmax(0,1fr) 240px}
+  .picker-tools,#spotPrompt{height:34px}
+  .picker-tools button{padding:0 5px;font-size:12px;min-height:30px}
+  #pickerGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:30dvh}
+  #pickerSpots{gap:5px}
+  #pickerSpots button{min-height:33px;font-size:13px;padding:0 8px}
+  .spot-section #pickerStatus,.spot-help{font-size:12px;margin-top:5px}
+  .picker-actions{gap:8px;margin-top:10px}
+  .picker-actions button{font-size:13px;letter-spacing:0;min-height:40px}
+}
+@media(max-width:700px) and (min-height:481px),(max-width:549px){
+  #photoPicker.has-photos{padding:14px}
+  #pickerSelection{display:block}
+  #pickerGrid{max-height:clamp(90px,calc(91dvh - 412px),34dvh)}
+  #pickerGrid span{line-height:22px}
+  .picker-intro,.spot-help{letter-spacing:-.025em}
+  #pickerSpots{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #pickerSpots button{flex-direction:column;align-items:center;justify-content:center;font-size:12px;padding:4px 0;line-height:1.45}
+  #pickerSpots button:nth-child(-n+2){grid-column:span 2}
+  #pickerSpots small{font-size:11px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .gate-choices button{min-height:37px}
+  #welcomeGate .gate-line{margin:2px 0 6px}
+  #gateNote{margin:3px 0 6px}
+  #enterCabin{height:39px}
+  #photoPicker{padding:15px 24px;max-height:95dvh}
+  #pickerNote{margin-bottom:6px}
+  #photoPicker.has-photos{padding:8px 15px;width:97vw}
+  #photoPicker.has-photos :is(h2,.spot-help){display:none}
+  #photoPicker.has-photos #pickerClose{height:25px;width:25px;top:4px;right:7px}
+  #photoPicker.has-photos #pickerNote{font-size:11px}
+  #pickerGrid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:43dvh}
+  #photoPicker.has-photos:has(#pickerStatus:not(:empty)) #pickerNote{display:none}
+  .spot-section #pickerStatus{font-size:11px;line-height:1.2}
+  .picker-tools button{padding-inline:4px}
+  #pickerGrid img{max-height:84px}
+  #pickerSpots{gap:4px}
+  #pickerSpots button{min-height:25px}
+  .picker-actions button{min-height:34px}
+  .picker-actions{margin-top:6px}
+}
